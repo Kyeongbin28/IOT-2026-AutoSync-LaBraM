@@ -1,0 +1,47 @@
+{
+  "execution_fixture": false,
+  "public_derivative_copies_only": true,
+  "frozen_experiment_sources_modified": false,
+  "changes": [
+    {
+      "file": "cross_task/evaluate_tuab_replacement_ablation.py",
+      "change": "Only the private original container hostname is redacted. Historical execution guard remains deliberately non-portable. No inference or metric logic changed."
+    },
+    {
+      "file": "cross_task/run_tuab_paper_priority.py",
+      "change": "Minimal function subset copied from project helper; unrelated controllers and earlier experiments omitted. Private machine identity replaced by non-operational placeholder where applicable."
+    },
+    {
+      "file": "cross_task/export_recording_probabilities.py",
+      "change": "Minimal function subset copied from project helper; unrelated controllers and earlier experiments omitted. Private machine identity replaced by non-operational placeholder where applicable."
+    },
+    {
+      "file": "cross_task/run_tuab_token_compaction.py",
+      "change": "Minimal function subset copied from project helper; unrelated controllers and earlier experiments omitted. Private machine identity replaced by non-operational placeholder where applicable."
+    },
+    {
+      "file": "cross_task/supervised_label_budget_stable.py",
+      "change": "Minimal function subset copied from project helper; unrelated controllers and earlier experiments omitted. Private machine identity replaced by non-operational placeholder where applicable."
+    },
+    {
+      "file": "cross_task/tests/test_temporal_block_replacement.py",
+      "change": "Only the optional native-snapshot integration test is skipped when modeling_finetune is unavailable; all portable unit checks remain active."
+    },
+    {
+      "file": "cross_task/tests/test_replacement_ablation_controls.py",
+      "change": "Only the optional native-snapshot integration test is skipped when modeling_finetune is unavailable; all portable unit checks remain active."
+    },
+    {
+      "file": "cross_task/tests/test_tuab_temporal_replacement_runner.py",
+      "change": "Only the optional native-snapshot integration test is skipped when modeling_finetune is unavailable; all portable unit checks remain active."
+    }
+  ],
+  "additional_privacy_redactions": {
+    "files": [
+      "run_tuab_temporal_replacement.py",
+      "run_tuab_replacement_ablation.py",
+      "evaluate_tuab_replacement_ablation.py"
+    ],
+    "change": "Original container alias in comments and error strings replaced by generic wording; experiment originals untouched."
+  }
+}

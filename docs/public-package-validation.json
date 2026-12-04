@@ -1,0 +1,60 @@
+{
+  "complete": true,
+  "portfolio_published": false,
+  "remote_repository_created": false,
+  "external_uploads": false,
+  "GPU_started": false,
+  "training_started": false,
+  "EEG_or_patient_score_arrays_opened": false,
+  "public_aggregate_files_hash_identical_to_actual_results": true,
+  "upstream_MIT_LICENSE_preserved_byte_for_byte": true,
+  "core_modules_and_reporter_identical_to_experiment_sources": true,
+  "private_machine_identifiers_redacted_in_public_copies_only": true,
+  "raw_scores_patient_identifiers_weights_credentials_excluded": true,
+  "README_relative_links_exist": true,
+  "commands": [
+    {
+      "command": "python cross_task/run_tuab_temporal_replacement.py --help",
+      "returncode": 0
+    },
+    {
+      "command": "python cross_task/run_tuab_replacement_ablation.py --help",
+      "returncode": 0
+    },
+    {
+      "command": "python cross_task/evaluate_tuab_replacement_ablation.py --help",
+      "returncode": 0
+    },
+    {
+      "command": "python cross_task/report_tuab_replacement_paper.py --help",
+      "returncode": 0
+    },
+    {
+      "command": "python cross_task/public_aggregate_figures.py --help",
+      "returncode": 0
+    },
+    {
+      "command": "python cross_task/demo_bridge_cpu.py --help",
+      "returncode": 0
+    },
+    {
+      "command": "python cross_task/demo_bridge_cpu.py",
+      "returncode": 0,
+      "synthetic_tensor_only": true
+    },
+    {
+      "command": "python cross_task/public_aggregate_figures.py --results results --outputdir <fresh local directory>",
+      "returncode": 0,
+      "published_aggregate_CSV_only": true
+    },
+    {
+      "command": "python -m unittest discover -s cross_task/tests -p \"test_*.py\" -v",
+      "returncode": 0,
+      "tests_total": 34,
+      "passed": 31,
+      "skipped_missing_private_native_snapshot": 3
+    }
+  ],
+  "unit_test_fixtures_are_not_real_EEG_or_performance_results": true,
+  "full_study_retraining_from_public_ZIP_alone": false
+}

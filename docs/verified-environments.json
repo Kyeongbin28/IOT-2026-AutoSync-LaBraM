@@ -1,0 +1,29 @@
+{
+  "verification": "importlib.metadata; torch.version.cuda read with CUDA_VISIBLE_DEVICES empty; no GPU jobs or EEG/prediction arrays opened",
+  "local_CPU_report_and_public_tests": {
+    "Python": "3.11.14",
+    "torch": "2.7.1+cu128",
+    "execution_device": "cpu",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "matplotlib": "3.8.4",
+    "timm": "0.9.16",
+    "einops": "0.8.1",
+    "scipy": "1.11.4",
+    "mne": "1.4.2"
+  },
+  "original_GPU_study_reference": {
+    "Python": "3.10.21",
+    "torch": "2.5.1+cu118",
+    "compiled_CUDA_runtime": "11.8",
+    "GPU_model": "NVIDIA RTX A6000",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "matplotlib": "3.8.4",
+    "timm": "0.9.16",
+    "einops": "0.8.1",
+    "scipy": "1.11.4",
+    "mne": "1.4.2"
+  },
+  "portability_limit": "Only observed packages are pinned. Hardware/driver/wheel source and complete native snapshot are not bundled."
+}
