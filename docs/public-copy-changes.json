@@ -25,15 +25,15 @@
     },
     {
       "file": "cross_task/tests/test_temporal_block_replacement.py",
-      "change": "Only the optional native-snapshot integration test is skipped when modeling_finetune is unavailable; all portable unit checks remain active."
+      "change": "Optional native integration check is skipped only when modeling_finetune is unavailable. Its skip message now points to the patched public upstream checkout in README; all 34 checks passed with that checkout, including all three native integration checks. Test assertions and fixtures are unchanged."
     },
     {
       "file": "cross_task/tests/test_replacement_ablation_controls.py",
-      "change": "Only the optional native-snapshot integration test is skipped when modeling_finetune is unavailable; all portable unit checks remain active."
+      "change": "Optional native integration check is skipped only when modeling_finetune is unavailable. Its skip message now points to the patched public upstream checkout in README; all 34 checks passed with that checkout, including all three native integration checks. Test assertions and fixtures are unchanged."
     },
     {
       "file": "cross_task/tests/test_tuab_temporal_replacement_runner.py",
-      "change": "Only the optional native-snapshot integration test is skipped when modeling_finetune is unavailable; all portable unit checks remain active."
+      "change": "Optional native integration check is skipped only when modeling_finetune is unavailable. Its skip message now points to the patched public upstream checkout in README; all 34 checks passed with that checkout, including all three native integration checks. Test assertions and fixtures are unchanged."
     }
   ],
   "additional_privacy_redactions": {
@@ -43,5 +43,19 @@
       "evaluate_tuab_replacement_ablation.py"
     ],
     "change": "Original container alias in comments and error strings replaced by generic wording; experiment originals untouched."
+  },
+  "portable_native_patch_extension": {
+    "patch": "portable-labram-code.patch",
+    "patch_content_edited_or_sanitized": false,
+    "official_base_commit": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+    "restored_native_files": 8,
+    "all_reproduced_file_bytes_match_frozen_experiment_snapshot": true,
+    "CPU_checks_using_public_base_plus_patch": {
+      "passed": 34,
+      "skipped": 0
+    },
+    "original_immutable_experiment_files_modified": false,
+    "README_and_gitignore_updated": true,
+    "teacher_data_original_study_and_pilot_evidence_not_bundled": true
   }
 }

@@ -1,0 +1,90 @@
+{
+  "official_repository": "https://github.com/935963004/LaBraM.git",
+  "official_base_commit": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+  "patch_sha256": "973bd6de0ed9883f6e0ca4dc48270a984a7fafc8b2f4a99415b9cd71233d5bf7",
+  "patch_bytes": 267946,
+  "included_files": [
+    "modeling_finetune.py",
+    "run_class_finetuning.py",
+    "engine_for_finetuning.py",
+    "eeg_augmentation.py",
+    "checkpoint_utils.py",
+    "utils.py",
+    "optim_factory.py",
+    "dataset_maker/make_TUAB.py"
+  ],
+  "untracked_full_files_from_dev_null": [
+    "eeg_augmentation.py",
+    "checkpoint_utils.py"
+  ],
+  "sensitive_identifier_scan": {
+    "private_key": false,
+    "actual_ssh_key": false,
+    "github_secret": false,
+    "openai_secret": false,
+    "actual_host": false,
+    "actual_gpu_uuid": false,
+    "actual_container": false,
+    "actual_email": false,
+    "patient_id_literal": false,
+    "user_private_windows_path": false,
+    "any_private_key_PEM": false,
+    "private_IPv4": false,
+    "any_email_literal": false,
+    "any_IPv4_literal": false
+  },
+  "git_apply_check": true,
+  "git_apply": true,
+  "all_eight_selected_file_SHA256_match_actual_local_and_remote_native_snapshot": true,
+  "selected_file_sha256": {
+    "modeling_finetune.py": "c6236386892efb0f5ac4b754cda8c46e6b2dcf1b86530b9099b1bddfb21e0846",
+    "run_class_finetuning.py": "c42664287ee91ab174591e427ccf80d8e242990362d0b8133e8710e742a23d6c",
+    "engine_for_finetuning.py": "a52ce197e24e8bd7ef965dbf54ecf52d0a878d18013982c2e7bae8bc8b88dea3",
+    "eeg_augmentation.py": "49e1a80882f26e5e3983b9d0c4647a7e84722798e9a8dc1e1b53f8417b598e28",
+    "checkpoint_utils.py": "963e8238dcd57e981920c8d7689f667386c284ca634cf36d2b0f10312899d828",
+    "utils.py": "3d14321e65598f5365d24c41432e58966306a93321caad5df38a3f9f02719599",
+    "optim_factory.py": "eeb8855227a19ef33520dfaee7a2a1108128be4d3321db3c51e92d66333d6692",
+    "dataset_maker/make_TUAB.py": "12ef07dbba0187afb954e12af26b4f61396acdc127ef9170053aed2a4fc6c596"
+  },
+  "upstream_license_retained": true,
+  "official_LICENSE_SHA256": "bc3f03e2c9071fb40507f5c575d95eeaa98d07c54c54fb2855942b2a729adc71",
+  "working_copy_LICENSE_SHA256": "d92eb3f7a46fdb2f24ea5f318df176ae3df5ae952ffd720e1085043658f9e51d",
+  "LICENSE_text_matches_after_EOL_only_normalization": true,
+  "original_immutable_files_modified": false,
+  "original_Git_index_modified": false,
+  "verification_clone_is_temporary_local_only": true,
+  "verification": "Fresh official remote clone at base followed by a fresh local clone of the same verified base Git objects. Clean git apply --check and apply passed; all eight file bytes match the actual frozen experiment snapshot.",
+  "patch_production": "Raw git stdout bytes concatenated without text editing; a temporary Git index and core.autocrlf=false preserve exact original CRLF/LF source bytes. EOL-only optim_factory difference is intentional. LICENSE itself remains upstream and is not patched.",
+  "limitations": [
+    "Code patch only. Does not include approved TUAB EEG, foundation/task teacher checkpoints, full-study frozen registries or original training artifacts.",
+    "Apply to exact base using git -c core.autocrlf=false apply --whitespace=nowarn portable-labram-code.patch. Full-study source-bound runners still need their original artifact dependencies or a separately specified new reproduction."
+  ],
+  "scanner_false_positive_note": "A broad initial email-like scan matched the Python decorator @torch.no_grad(). It is code, not an email; boundary-aware email scan has no matches. No source or patch content was sanitized or edited.",
+  "public_validation_scope": "Restoration of eight native source files from the official public base plus the unchanged patch. No experiment data, teacher checkpoints or private registries supplied.",
+  "public_patch_CPU_unit_test_replay": {
+    "command": "python -B -m unittest discover -s cross_task/tests -p test_*.py -v",
+    "returncode": 0,
+    "tests_total": 34,
+    "passed": 34,
+    "skipped": 0,
+    "elapsed_seconds": 7.500163299999258,
+    "CUDA_VISIBLE_DEVICES": "",
+    "GPU_started": false,
+    "EEG_or_patient_score_arrays_opened": false,
+    "synthetic_test_tensors_only": true,
+    "native_module_origin": "temporary official upstream clone at recorded base, plus this unchanged patch",
+    "cross_task_module_origin": "public portfolio cross_task copy",
+    "private_snapshot_used_as_import_source": false,
+    "dependency_runtime": "existing Python environment only; no packages installed or changed",
+    "dependency_versions": {
+      "torch": "2.7.1+cu128",
+      "timm": "0.9.16",
+      "einops": "0.8.1",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "sklearn": "1.4.2",
+      "torchvision": "0.22.1+cu128"
+    },
+    "all_eight_native_file_SHA256_reverified": true
+  }
+}

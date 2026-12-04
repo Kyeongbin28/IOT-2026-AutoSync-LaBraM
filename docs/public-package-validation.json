@@ -1,4 +1,5 @@
 {
+  "historical_scope": "Initial portable-package checks before public native patch extension and before subsequent publication. Publication status booleans and command records below describe that earlier validation stage; see public_native_patch_extension for the later complete native CPU replay.",
   "complete": true,
   "portfolio_published": false,
   "remote_repository_created": false,
@@ -56,5 +57,16 @@
     }
   ],
   "unit_test_fixtures_are_not_real_EEG_or_performance_results": true,
-  "full_study_retraining_from_public_ZIP_alone": false
+  "full_study_retraining_from_public_ZIP_alone": false,
+  "public_native_patch_extension": {
+    "validation_file": "docs/portable-labram-patch-validation.json",
+    "CPU_tests_total": 34,
+    "passed": 34,
+    "skipped": 0,
+    "native_import_source": "official public upstream base plus unchanged portable patch",
+    "GPU_started": false,
+    "training_campaign_started": false,
+    "synthetic_CPU_unit_checks_only": true,
+    "full_study_retraining_from_public_package_alone": false
+  }
 }
