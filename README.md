@@ -6,6 +6,22 @@
 
 **팀원: 권경빈 · 김고운 · 엄예지**
 
+
+## 공개 원본과 패치로 LaBraM 기본 구현 복원
+
+원래 실험에서 사용한 LoRA 삽입·학습·자료 처리 기본 코드는 [portable-labram-code.patch](portable-labram-code.patch)로 복원할 수 있습니다. 아래 명령은 공개 공식 저장소의 기준 커밋을 받고 패치를 적용하며, EEG 자료나 가중치를 받거나 훈련을 시작하지 않습니다.
+
+```bash
+git clone --no-checkout https://github.com/935963004/LaBraM.git LaBraM
+git -C LaBraM -c core.autocrlf=false checkout --detach c431221e6cfd23dbfa9950e0180682fb322b0548
+git -C LaBraM -c core.autocrlf=false apply --check --whitespace=nowarn ../portable-labram-code.patch
+git -C LaBraM -c core.autocrlf=false apply --whitespace=nowarn ../portable-labram-code.patch
+```
+
+패치는 Git이 생성한 원래 바이트 그대로 보관했습니다. 원래 실험의 파일별 LF/CRLF 줄바꿈까지 보존하므로 `core.autocrlf=false`를 유지합니다. 패치 SHA256은 `973bd6de0ed9883f6e0ca4dc48270a984a7fafc8b2f4a99415b9cd71233d5bf7`입니다. 공식 기준 커밋에 대한 적용 검사와 8개 파일의 바이트 해시 일치 결과는 [패치 검증 기록](docs/portable-labram-patch-validation.json)에 있습니다. 공식 MIT 라이선스를 유지합니다.
+
+이 패치는 원래 native 구현의 공개 복원을 위한 것입니다. 원래 교사 가중치, 승인된 TUAB 자료, 고정 프로토콜·registries·`original-study`·`pilot-study` 증거는 여전히 별도이며, 이 폴더만으로 원래 18개 모델을 즉시 동일하게 재훈련할 수 있다는 뜻은 아닙니다. 복원한 `LaBraM/` 폴더는 공개 포트폴리오 저장소에 다시 올리지 않도록 `.gitignore`에 제외했습니다. 선택적 원래 모델 CPU 통합 검사에 필요한 라이브러리는 아래 단위 검사 절에 설명합니다.
+
 ## 서베이와 타깃 논문
 
 - 서베이: Sen Qiu 등, *A review on semi-supervised learning for EEG-based emotion recognition*, **Information Fusion 104, 102190 (2024)**. [출판사 페이지](https://www.sciencedirect.com/science/article/abs/pii/S1566253523005067), [DOI](https://doi.org/10.1016/j.inffus.2023.102190). EEG 학습과 라벨 부족 문제를 이해하기 위한 출발점입니다. 본 프로젝트의 TUAB 실험은 감정 인식 실험이 아닙니다.
@@ -65,7 +81,8 @@ LICENSE                원본 LaBraM MIT 라이선스 보존
 | 결과 CSV 확인 및 같은 그래프 재생성 | 가능: CPU·공개 집계 CSV만 사용 |
 | 핵심 대체 모듈의 순전파·형상·전극 경계 검사 | 가능: CPU·합성 텐서만 사용 |
 | 저장 점수에서 모든 지표와 환자 재표집을 재계산 | 불가: 별도로 보관한 전체 training/evaluation 증거 번들이 필요 |
-| 원래 18개 모델의 동일 훈련·전체 평가 재실행 | 불가: 승인 데이터, 원래 교사 가중치, 비공개 실험 스냅샷·프로토콜·registries·original-study·pilot-study가 모두 필요 |
+| 원래 LoRA 삽입·native 모델 기본 구현 복원 | 가능: 공개 공식 기준 커밋에 제공 패치를 적용하며 선택적 CPU 통합 검사 실행 가능 |
+| 원래 18개 모델의 동일 훈련·전체 평가 재실행 | 불가: native 기본 구현은 패치로 복원할 수 있으나 승인 데이터, 원래 교사 가중치, 고정 프로토콜·registries·original-study·pilot-study 증거는 별도 필요 |
 
 공개 폴더에는 EEG 원자료·전처리 파일, TUAB 구간별 예측 점수, 환자·기록 ID, 체크포인트, SSH 키, 접속 정보, 원래 GPU/container 식별자를 넣지 않았습니다. 공개 CSV는 모델별/모델군별 집계 값이며 환자별 행을 포함하지 않습니다. [공식 TUH EEG 안내](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/)에서 데이터 사용 승인을 별도로 받아야 합니다.
 
@@ -93,6 +110,8 @@ python cross_task/public_aggregate_figures.py --results results --outputdir publ
 
 ## CPU 모듈 데모와 단위 검사
 
+**추가 검증 결과:** 공식 기준 커밋과 제공 패치로 복원한 native 소스, 이 공개 폴더의 `cross_task` 사본을 함께 불러와 CPU 단위 검사 **34개 모두 통과(건너뜀 0개)**했습니다. 비공개 native 스냅샷을 import하지 않았으며, 기존 환경만 사용하고 GPU·EEG 원자료를 사용하지 않았습니다. 상세 환경과 검증 범위는 [패치 검증 기록](docs/portable-labram-patch-validation.json)에 있습니다.
+
 ```bash
 python -m pip install -r requirements-cpu-core.txt
 python cross_task/demo_bridge_cpu.py --help
@@ -100,7 +119,16 @@ python cross_task/demo_bridge_cpu.py
 python -m unittest discover -s cross_task/tests -p "test_*.py" -v
 ```
 
-실제 CPU 검사는 torch 2.7.1+cu128 빌드에서 CPU 장치만 사용했습니다. `requirements-cpu-core.txt`는 기본 버전을 고정하며 CPU/CUDA 휠 배포처를 선택하지는 않습니다. 데모 입력은 형상 검사용 합성 텐서이며 실제 뇌파·학습 결과가 아닙니다. 공개 폴더 자체에서 34개 검사 중 31개가 통과했으며, 원래 비공개 LaBraM 스냅샷이 필요한 통합 검사 3개는 명시적으로 건너뜁니다. 이 검사 결과는 전체 훈련의 공개 재현 성공을 뜻하지 않습니다.
+실제 CPU 검사는 torch 2.7.1+cu128 빌드에서 CPU 장치만 사용했습니다. `requirements-cpu-core.txt`는 기본 버전을 고정하며 CPU/CUDA 휠 배포처를 선택하지는 않습니다. 데모 입력은 형상 검사용 합성 텐서이며 실제 뇌파·학습 결과가 아닙니다. 공개 원본과 패치를 적용하기 전에는 기본 검사 31개가 통과하고 선택적 native 통합 검사 3개가 건너뛰어집니다. 위의 패치를 적용한 `LaBraM/`을 함께 사용하면 통합 검사도 실행할 수 있습니다.
+
+선택적 native 검사에 사용한 추가 라이브러리 버전은 timm 0.9.16, einops 0.8.1, torchvision 0.22.1+cu128입니다. 새 환경에서는 기존 가상환경·운영체제에 맞는 torch/torchvision 휠을 선택한 뒤 다음 참조 버전을 설치합니다. 공개 결과 그림만 재생성한다면 이 추가 설치는 필요하지 않습니다.
+
+```bash
+python -m pip install timm==0.9.16 einops==0.8.1 torchvision==0.22.1
+python -m unittest discover -s cross_task/tests -p "test_*.py" -v
+```
+
+통합 검사는 비공개 교사나 EEG 없이 합성 텐서와 공개 원본+패치만 사용합니다. 원래 모델의 기본 구현 복원과 모듈 통합을 확인하는 검사이며, 전체 훈련·시험 결과의 공개 재현 성공을 뜻하지 않습니다.
 
 ## 전체 점수 증거가 별도로 있는 경우의 CPU 재집계
 
@@ -123,7 +151,7 @@ python cross_task/run_tuab_replacement_ablation.py --help
 python cross_task/evaluate_tuab_replacement_ablation.py --help
 ```
 
-실행기에는 원래 자료·가중치·사전 실험·코드 해시를 엄격하게 확인하는 절차가 남아 있습니다. 공개 사본의 원래 GPU/container 식별자는 실행 불가능한 자리표시자로 치환했고 LaBraM 전체 실험 스냅샷과 registries는 포함하지 않았습니다. 따라서 도움말·핵심 로직 검토는 가능하지만, 이 ZIP만으로 `--train`/`--execute`를 켜면 동일 연구가 즉시 재실행되는 구조가 아닙니다. 새로운 환경으로 이식하는 경우 별도 데이터 준비와 새 출처·평가 계획이 필요하며, 기존 결과의 정확 재현으로 오인해서는 안 됩니다.
+실행기에는 원래 자료·가중치·사전 실험·코드 해시를 엄격하게 확인하는 절차가 남아 있습니다. 공개 사본의 원래 GPU/container 식별자는 실행 불가능한 자리표시자로 치환했습니다. native 기본 구현은 위 공개 패치로 복원할 수 있으나, 원래 교사·승인 데이터·고정 프로토콜과 registries·original-study·pilot-study 증거는 포함하지 않았습니다. 따라서 도움말·핵심 로직 검토는 가능하지만, 이 ZIP만으로 `--train`/`--execute`를 켜면 동일 연구가 즉시 재실행되는 구조가 아닙니다. 새로운 환경으로 이식하는 경우 별도 데이터 준비와 새 출처·평가 계획이 필요하며, 기존 결과의 정확 재현으로 오인해서는 안 됩니다.
 
 ## 라이선스와 출처
 
