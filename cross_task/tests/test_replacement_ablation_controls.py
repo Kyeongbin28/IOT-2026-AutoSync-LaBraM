@@ -106,7 +106,7 @@ class AblationControlTests(unittest.TestCase):
             with self.assertRaises(ValueError): block(torch.randn(1,230,200))
             with self.assertRaises(ValueError): block(torch.ones(1,231,200,dtype=torch.long))
 
-    @unittest.skipUnless(__import__("importlib").util.find_spec("modeling_finetune") is not None, "Optional private experiment LaBraM snapshot is not bundled")
+    @unittest.skipUnless(__import__("importlib").util.find_spec("modeling_finetune") is not None, "Optional patched public LaBraM checkout is unavailable; see README")
     def test_native_replacement_controls_preserve_all_other_weights_and_actual_counts(self):
         from modeling_finetune import labram_base_patch200_200
         from run_tuab_temporal_replacement import activate_trainables

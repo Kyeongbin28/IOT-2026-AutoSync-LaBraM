@@ -69,7 +69,7 @@ class RunnerTests(unittest.TestCase):
         self.assertAlmostEqual(float(runner.bernoulli_kd(t.detach(),t.detach())),0.,places=7)
         self.assertTrue(torch.isfinite(runner.bernoulli_kd(torch.tensor([-1000.,1000.]),torch.tensor([1000.,-1000.]))))
 
-    @unittest.skipUnless(__import__("importlib").util.find_spec("modeling_finetune") is not None, "Optional private experiment LaBraM snapshot is not bundled")
+    @unittest.skipUnless(__import__("importlib").util.find_spec("modeling_finetune") is not None, "Optional patched public LaBraM checkout is unavailable; see README")
     def test_actual_native_trainable_mask_and_frozen_hash(self):
         from modeling_finetune import NeuralTransformer
         model=NeuralTransformer(EEG_size=2000,patch_size=200,num_classes=1,

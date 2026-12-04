@@ -109,7 +109,7 @@ class TemporalReplacementTests(unittest.TestCase):
         with self.assertRaises(ValueError): normalized_residual_mse(x, x[:, :-1], x)
         with self.assertRaises(ValueError): normalized_residual_mse(x, x, x, epsilon=0.)
 
-    @unittest.skipUnless(__import__("importlib").util.find_spec("modeling_finetune") is not None, "Optional private experiment LaBraM snapshot is not bundled")
+    @unittest.skipUnless(__import__("importlib").util.find_spec("modeling_finetune") is not None, "Optional patched public LaBraM checkout is unavailable; see README")
     def test_native_student_keeps_teacher_stem_positions_and_retained_weights(self):
         from modeling_finetune import labram_base_patch200_200
         import utils
