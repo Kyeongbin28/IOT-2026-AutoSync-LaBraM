@@ -1,0 +1,14 @@
+# OBSERVED reference environment only; not a complete portable training lock.
+# Original GPU study: Linux, Python 3.10.21, NVIDIA RTX A6000.
+# torch build was 2.5.1+cu118; compiled CUDA runtime 11.8.
+# This file does not select the matching CUDA wheel index/driver.
+# Authorized TUAB, exact native experiment snapshot, source weights, frozen
+# protocols/registries and original/pilot studies are additionally required.
+torch==2.5.1
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
+matplotlib==3.8.4
+timm==0.9.16
+einops==0.8.1
+mne==1.4.2

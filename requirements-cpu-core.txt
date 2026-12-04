@@ -1,0 +1,4 @@
+# CPU tensor demo/tests. Verified locally with torch 2.7.1+cu128, run on CPU.
+# Base-version pin does not choose a CPU/CUDA wheel source.
+-r requirements-cpu-report.txt
+torch==2.7.1
